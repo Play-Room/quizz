@@ -1,0 +1,74 @@
+{
+  "brand": "Smart Quizz",
+  "theme": {
+    "light": "Svetla",
+    "dark": "Tamna"
+  },
+  "loading": "Učitavanje kviza...",
+  "welcome": {
+    "default": "Dobrodošli u Smart Quizz",
+    "named": "Dobrodošli {{name}}"
+  },
+  "actions": {
+    "start": "Pokreni kviz",
+    "changePlayer": "Promeni igrača",
+    "leaderboard": "Tabela",
+    "back": "Nazad",
+    "backToStart": "Nazad na početak",
+    "next": "Dalje",
+    "finish": "Završi",
+    "cancel": "Odustani",
+    "playAgain": "Igraj ponovo"
+  },
+  "labels": {
+    "player": "Igrač",
+    "score": "Rezultat",
+    "bestScore": "Najbolji rezultat",
+    "credits": "Krediti",
+    "earned": "Osvojeno",
+    "totalCredits": "Ukupno kredita",
+    "answers": "Odgovori",
+    "rank": "Rang",
+    "question": "Pitanje",
+    "yourAnswer": "Tvoj odgovor",
+    "correctAnswer": "Tačan odgovor",
+    "result": "Rezultat",
+    "games": "Partije",
+    "right": "Tačni",
+    "wrong": "Netačni",
+    "lastPlayed": "Poslednja igra"
+  },
+  "filters": {
+    "category": "Kategorija",
+    "language": "Jezik"
+  },
+  "start": {
+    "namePlaceholder": "Unesite ime",
+    "topPlayers": "Top 3 igrača",
+    "noScoresYet": "Još nema rezultata",
+    "noScore": "Nema rezultata",
+    "creditsValue": "{{count}} kredita"
+  },
+  "steps": {
+    "chooseCategory": "Izaberite kategoriju",
+    "chooseLanguage": "Izaberite jezik"
+  },
+  "status": {
+    "cancelledTitle": "Kviz je prekinut",
+    "cancelledMessage": "Predahnite i pokrenite ponovo kada želite.",
+    "complete": "Kviz je završen"
+  },
+  "questionProgress": "Pitanje {{current}}/{{total}}",
+  "answersState": {
+    "notAnswered": "(nije odgovoreno)",
+    "unknown": "(nepoznato)",
+    "unknownQuestion": "Nepoznato"
+  },
+  "leaderboard": {
+    "title": "Tabela",
+    "noScores": "Još nema rezultata."
+  },
+  "misc": {
+    "autoPlayer": "Igrač"
+  }
+}

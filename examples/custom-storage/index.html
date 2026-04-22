@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizz Custom Storage Example</title>
+    <style>
+      body {
+        font-family: Segoe UI, sans-serif;
+        margin: 0;
+        padding: 1rem;
+        background: #f8fafc;
+      }
+      .layout {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quizz Custom Storage Example</h1>
+    <p>Demonstrates custom progress storage service (localStorage + memory fallback).</p>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Custom Storage Game</h2>
+        <div id="game-mount"></div>
+      </section>
+    </div>
+
+    <script type="module">
+      import { mountCustomStorageQuiz } from "./game-init.js";
+
+      const gameMount = document.getElementById("game-mount");
+      void mountCustomStorageQuiz(gameMount);
+    </script>
+  </body>
+</html>

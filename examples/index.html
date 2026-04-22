@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizz Example</title>
+    <style>
+      body {
+        font-family: Segoe UI, sans-serif;
+        margin: 0;
+        padding: 1rem;
+        background: #f8fafc;
+      }
+      .layout {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quizz Package Example</h1>
+    <p>Standalone quizz game with player persistence and aggregated leaderboard.</p>
+
+    <section class="panel">
+      <h2>Standalone Game</h2>
+      <div id="game-mount"></div>
+    </section>
+
+    <script type="module">
+      import { mountStandaloneQuiz } from "./game-init.js";
+
+      const gameMount = document.getElementById("game-mount");
+      void mountStandaloneQuiz(gameMount);
+    </script>
+  </body>
+</html>

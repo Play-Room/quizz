@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizz Multi-Category & Multi-Language Example</title>
+    <style>
+      body {
+        font-family: Segoe UI, sans-serif;
+        margin: 0;
+        padding: 1rem;
+        background: #f8fafc;
+      }
+      .layout {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: 1fr 1fr;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      @media (max-width: 768px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 1.5rem;
+      }
+      h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+        color: #1f2937;
+      }
+      .description {
+        font-size: 0.9rem;
+        color: #6b7280;
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+        background: #f3f4f6;
+        border-left: 3px solid #3b82f6;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quizz Multi-Category & Multi-Language Examples</h1>
+    <p>
+      Demonstrates dynamic category and language support. Filters only appear when there are
+      multiple options. Services don't receive single-valued filters (use defaults instead).
+    </p>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Multi-Category & Multi-Language</h2>
+        <p class="description">
+          Shows both category and language dropdowns (13 categories, 7 languages). Services only
+          receive the selected values.
+        </p>
+        <div id="multi-mount"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Single Category, Multi-Language</h2>
+        <p class="description">
+          Only language dropdown shows (1 category hidden, 2 languages). Category is not sent to
+          service (uses default).
+        </p>
+        <div id="single-cat-mount"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Single Category & Single Language</h2>
+        <p class="description">
+          No filters show. Service receives neither category nor language params (uses both
+          defaults).
+        </p>
+        <div id="single-mount"></div>
+      </section>
+    </div>
+
+    <script type="module">
+      import {
+        mountMultiCategoryLanguageQuizz,
+        mountSingleCategoryMultiLanguageQuizz,
+        mountSingleCategoryLanguageQuizz
+      } from "./multi-category-language.js";
+
+      void mountMultiCategoryLanguageQuizz(document.getElementById("multi-mount"));
+      void mountSingleCategoryMultiLanguageQuizz(document.getElementById("single-cat-mount"));
+      void mountSingleCategoryLanguageQuizz(document.getElementById("single-mount"));
+    </script>
+  </body>
+</html>

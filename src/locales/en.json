@@ -1,0 +1,74 @@
+{
+  "brand": "Smart Quizz",
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "loading": "Loading quizz...",
+  "welcome": {
+    "default": "Welcome to Smart Quizz",
+    "named": "Welcome {{name}}"
+  },
+  "actions": {
+    "start": "Start Quizz",
+    "changePlayer": "Change Player",
+    "leaderboard": "Leaderboard",
+    "back": "Back",
+    "backToStart": "Back to Start",
+    "next": "Next",
+    "finish": "Finish",
+    "cancel": "Cancel",
+    "playAgain": "Play Again"
+  },
+  "labels": {
+    "player": "Player",
+    "score": "Score",
+    "bestScore": "Best Score",
+    "credits": "Credits",
+    "earned": "Earned",
+    "totalCredits": "Total Credits",
+    "answers": "Answers",
+    "rank": "Rank",
+    "question": "Question",
+    "yourAnswer": "Your Answer",
+    "correctAnswer": "Correct Answer",
+    "result": "Result",
+    "games": "Games",
+    "right": "Right",
+    "wrong": "Wrong",
+    "lastPlayed": "Last Played"
+  },
+  "filters": {
+    "category": "Category",
+    "language": "Language"
+  },
+  "start": {
+    "namePlaceholder": "Enter your name",
+    "topPlayers": "Top 3 Players",
+    "noScoresYet": "No scores yet",
+    "noScore": "No score",
+    "creditsValue": "{{count}} credits"
+  },
+  "steps": {
+    "chooseCategory": "Choose Category",
+    "chooseLanguage": "Choose Language"
+  },
+  "status": {
+    "cancelledTitle": "Quizz cancelled",
+    "cancelledMessage": "Take a breath and start again whenever you want.",
+    "complete": "Quizz complete"
+  },
+  "questionProgress": "Question {{current}}/{{total}}",
+  "answersState": {
+    "notAnswered": "(not answered)",
+    "unknown": "(unknown)",
+    "unknownQuestion": "Unknown"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "noScores": "No scores yet."
+  },
+  "misc": {
+    "autoPlayer": "Player"
+  }
+}

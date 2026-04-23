@@ -1,6 +1,6 @@
 {
   "name": "@play-room/quizz",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Smart quizz game with multiple categories and languages, powered by PlayRoom",
   "type": "module",
   "main": "dist/index.js",

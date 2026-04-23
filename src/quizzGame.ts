@@ -113,6 +113,10 @@ class QuizzGameInstance implements QuizzAppInstance {
 
   private container: HTMLElement | null = null;
 
+  private unsubscribeLocale: (() => void) | null = null;
+
+  private unsubscribeTheme: (() => void) | null = null;
+
   private answerKey: QuizzAnswerKey = {};
 
   private theme: QuizzThemeMode = "light";
@@ -182,11 +186,11 @@ class QuizzGameInstance implements QuizzAppInstance {
   }
 
   private resolveLocale(): QuizzLocale {
-    return this.normalizeLocale(this.config.getLocale?.() ?? this.locale);
+    return this.locale;
   }
 
   private resolveTheme(): QuizzThemeMode {
-    return this.normalizeTheme(this.config.getTheme?.() ?? this.theme);
+    return this.theme;
   }
 
   private t(key: string, options?: Record<string, unknown>): string {
@@ -255,8 +259,8 @@ class QuizzGameInstance implements QuizzAppInstance {
     const style = document.createElement("style");
     style.id = "playroom-quizz-styles";
     style.textContent = `
-      .prq-app{--brand-primary:#2563eb;--brand-secondary:#1d4ed8;--bg:#f4f7fb;--panel:#ffffff;--text:#0f172a;--muted:#64748b;--accent:var(--brand-primary);--accent-2:var(--brand-secondary);--border:color-mix(in srgb, var(--brand-primary) 14%, #cbd5e1);--chip:color-mix(in srgb, var(--brand-primary) 10%, #ffffff);--good:#16a34a;--bad:#dc2626;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:1rem;display:grid;gap:0.9rem;min-height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
-      .prq-app.prq-dark{--bg:#0b1220;--panel:#121b2f;--text:#e2e8f0;--muted:#94a3b8;--accent:color-mix(in srgb, var(--brand-primary) 78%, #ffffff);--accent-2:color-mix(in srgb, var(--brand-secondary) 72%, #ffffff);--border:color-mix(in srgb, var(--brand-primary) 16%, #24334d);--chip:color-mix(in srgb, var(--brand-primary) 14%, #121b2f);--good:#22c55e;--bad:#f87171;}
+      .prq-app{--brand-primary:#2563eb;--brand-secondary:#1d4ed8;--bg:#f4f7fb;--panel:#ffffff;--text:#0f172a;--muted:#64748b;--accent:var(--brand-primary);--accent-2:var(--brand-secondary);--border:color-mix(in srgb, var(--brand-primary) 14%, #cbd5e1);--chip:color-mix(in srgb, var(--brand-primary) 10%, #ffffff);--good:#16a34a;--bad:#dc2626;--good-row:#f0fdf4;--bad-row:#fef2f2;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:1rem;display:grid;grid-template-rows:auto 1fr;gap:0.9rem;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+      .prq-app.prq-dark{--bg:#0b1220;--panel:#121b2f;--text:#e2e8f0;--muted:#94a3b8;--accent:color-mix(in srgb, var(--brand-primary) 78%, #ffffff);--accent-2:color-mix(in srgb, var(--brand-secondary) 72%, #ffffff);--border:color-mix(in srgb, var(--brand-primary) 16%, #24334d);--chip:color-mix(in srgb, var(--brand-primary) 14%, #121b2f);--good:#22c55e;--bad:#f87171;--good-row:color-mix(in srgb, var(--good) 16%, var(--panel));--bad-row:color-mix(in srgb, var(--bad) 14%, var(--panel));}
       .prq-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
       .prq-brand{font-weight:700;font-size:1.05rem;}
       .prq-theme-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:.35rem .7rem;cursor:pointer;font-size:.82rem;}
@@ -295,6 +299,10 @@ class QuizzGameInstance implements QuizzAppInstance {
       .prq-table{width:100%;border-collapse:collapse;font-size:.9rem;}
       .prq-table th,.prq-table td{padding:.55rem;border-bottom:1px solid var(--border);text-align:left;}
       .prq-table th{color:var(--muted);font-weight:600;}
+      .prq-answer-row.correct{background:var(--good-row);}
+      .prq-answer-row.incorrect{background:var(--bad-row);}
+      .prq-answer-result.correct{color:var(--good);}
+      .prq-answer-result.incorrect{color:var(--bad);}
       .prq-badge{display:inline-flex;align-items:center;gap:.35rem;background:var(--chip);border:1px solid var(--border);padding:.2rem .5rem;border-radius:999px;font-size:.75rem;color:var(--muted);}
     `;
 
@@ -380,6 +388,8 @@ class QuizzGameInstance implements QuizzAppInstance {
     const body = document.createElement("div");
     body.style.display = "grid";
     body.style.gap = "0.9rem";
+    body.style.minHeight = "0";
+    body.style.overflowY = "auto";
 
     app.appendChild(top);
     app.appendChild(body);
@@ -389,8 +399,25 @@ class QuizzGameInstance implements QuizzAppInstance {
 
   async mount(container: HTMLElement): Promise<void> {
     this.container = container;
-    this.theme = this.normalizeTheme(this.config.theme ?? this.config.getTheme?.() ?? this.theme);
-    this.locale = this.normalizeLocale(this.config.locale ?? this.config.getLocale?.() ?? this.locale);
+    this.theme = this.normalizeTheme(this.config.theme ?? this.theme);
+    this.locale = this.normalizeLocale(this.config.locale ?? this.locale);
+
+    const unsubscribeLocale = this.config.subscribeLocale?.((locale) => {
+      const normalized = this.normalizeLocale(locale);
+      this.locale = normalized;
+      if (this.i18nReady) {
+        void this.i18n.changeLanguage(normalized);
+      }
+      this.render();
+    });
+    this.unsubscribeLocale = typeof unsubscribeLocale === "function" ? unsubscribeLocale : null;
+
+    const unsubscribeTheme = this.config.subscribeTheme?.((theme) => {
+      this.theme = this.normalizeTheme(theme);
+      this.render();
+    });
+    this.unsubscribeTheme = typeof unsubscribeTheme === "function" ? unsubscribeTheme : null;
+
     await this.ensureI18n();
     this.state.status = "ready";
     this.state.playerName = this.getPersistedPlayerName() ?? "";
@@ -418,6 +445,10 @@ class QuizzGameInstance implements QuizzAppInstance {
   }
 
   async unmount(): Promise<void> {
+    this.unsubscribeLocale?.();
+    this.unsubscribeTheme?.();
+    this.unsubscribeLocale = null;
+    this.unsubscribeTheme = null;
     if (this.container) {
       this.container.innerHTML = "";
     }
@@ -600,6 +631,18 @@ class QuizzGameInstance implements QuizzAppInstance {
     this.renderQuestion(body);
   }
 
+  private centerStage(body: HTMLElement): void {
+    body.style.alignContent = "center";
+    body.style.justifyItems = "center";
+  }
+
+  private centerStagePanel(panel: HTMLElement, maxWidth = "min(640px, 100%)"): void {
+    panel.style.width = maxWidth;
+    panel.style.maxWidth = "100%";
+    panel.style.boxSizing = "border-box";
+    panel.style.justifySelf = "center";
+  }
+
   private renderStart(body: HTMLElement): void {
     if (this.readyStep === "category") {
       this.renderCategoryStep(body);
@@ -613,6 +656,8 @@ class QuizzGameInstance implements QuizzAppInstance {
 
     const panel = document.createElement("section");
     panel.className = "prq-panel prq-center";
+  this.centerStage(body);
+  this.centerStagePanel(panel, "min(560px, 100%)");
 
     const icon = document.createElement("div");
     icon.className = "prq-icon";
@@ -768,6 +813,8 @@ class QuizzGameInstance implements QuizzAppInstance {
 
     const panel = document.createElement("section");
     panel.className = "prq-panel prq-center";
+  this.centerStage(body);
+  this.centerStagePanel(panel);
 
     const title = document.createElement("h3");
     title.textContent = this.t("steps.chooseCategory");
@@ -818,6 +865,8 @@ class QuizzGameInstance implements QuizzAppInstance {
 
     const panel = document.createElement("section");
     panel.className = "prq-panel prq-center";
+  this.centerStage(body);
+  this.centerStagePanel(panel);
 
     const title = document.createElement("h3");
     title.textContent = this.t("steps.chooseLanguage");
@@ -1001,6 +1050,8 @@ class QuizzGameInstance implements QuizzAppInstance {
   private renderCancelled(body: HTMLElement): void {
     const panel = document.createElement("section");
     panel.className = "prq-panel prq-center";
+    this.centerStage(body);
+    this.centerStagePanel(panel, "min(520px, 100%)");
 
     const title = document.createElement("h3");
     title.textContent = this.t("status.cancelledTitle");
@@ -1233,7 +1284,7 @@ class QuizzGameInstance implements QuizzAppInstance {
       const question = this.state.questions[i];
 
       const row = document.createElement("tr");
-      row.style.backgroundColor = result.isCorrect ? "#f0fdf4" : "#fef2f2";
+      row.className = `prq-answer-row ${result.isCorrect ? "correct" : "incorrect"}`;
 
       const numCell = document.createElement("td");
       numCell.textContent = String(i + 1);
@@ -1258,8 +1309,8 @@ class QuizzGameInstance implements QuizzAppInstance {
 
       const resultCell = document.createElement("td");
       resultCell.textContent = result.isCorrect ? "✓" : "✗";
+      resultCell.className = `prq-answer-result ${result.isCorrect ? "correct" : "incorrect"}`;
       resultCell.style.fontWeight = "bold";
-      resultCell.style.color = result.isCorrect ? "#16a34a" : "#dc2626";
 
       row.appendChild(numCell);
       row.appendChild(questionCell);

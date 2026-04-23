@@ -1,6 +1,6 @@
 {
   "name": "@play-room/quizz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Smart quizz game with multiple categories and languages, powered by PlayRoom",
   "type": "module",
   "main": "dist/index.js",
@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node ./scripts/copy-assets.mjs",
+    "build": "node ./scripts/generate-metadata-locales.mjs && tsc -p tsconfig.json && node ./scripts/copy-assets.mjs",
     "clean": "rimraf dist"
   },
   "keywords": [

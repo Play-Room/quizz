@@ -84,11 +84,11 @@ export interface QuizzGameConfig {
   defaultLanguage?: string;
   themeColors?: QuizzThemeColors;
   locale?: QuizzLocale;
-  getLocale?: () => QuizzLocale;
+  subscribeLocale?: (listener: (locale: string) => void) => void | (() => void);
   onLocaleChange?: (locale: QuizzLocale) => void;
   showLocaleSwitcher?: boolean;
   theme?: QuizzThemeMode;
-  getTheme?: () => QuizzThemeMode;
+  subscribeTheme?: (listener: (theme: string) => void) => void | (() => void);
   onThemeChange?: (theme: QuizzThemeMode) => void;
   showThemeSwitcher?: boolean;
 }

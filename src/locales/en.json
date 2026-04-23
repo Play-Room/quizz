@@ -1,4 +1,9 @@
 {
+  "metadata": {
+    "name": "Smart Quizz",
+    "description": "Quizz game with multiple categories and languages.",
+    "tags": ["quizz", "knowledge"]
+  },
   "brand": "Smart Quizz",
   "theme": {
     "light": "Light",

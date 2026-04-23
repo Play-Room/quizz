@@ -1,4 +1,9 @@
 {
+  "metadata": {
+    "name": "Pametni Kviz",
+    "description": "Kviz igra sa više kategorija i jezika.",
+    "tags": ["kviz", "znanje"]
+  },
   "brand": "Smart Quizz",
   "theme": {
     "light": "Svetla",
